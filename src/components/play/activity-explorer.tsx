@@ -139,12 +139,12 @@ export function ActivityExplorer({
                         }
                       />
                       <span
-                        className="absolute start-2.5 top-2.5 rounded-full px-2.5 py-1 text-[12px] text-white"
+                        className="absolute inset-s-2.5 top-2.5 rounded-full px-2.5 py-1 text-[12px] text-white"
                         style={{ backgroundColor: color }}
                       >
                         {t(`categories.${it.category}`)}
                       </span>
-                      <span className="absolute bottom-2.5 end-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[12px] text-[#2B303A]">
+                      <span className="absolute bottom-2.5 inset-e-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[12px] text-[#2B303A]">
                         <Clock size={12} aria-hidden="true" />
                         {t("minutes", { count: it.minutes })}
                       </span>

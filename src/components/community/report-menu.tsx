@@ -22,13 +22,13 @@ export function ReportMenu({
     }
   }
 
-  if (step === "done") return <span className="px-[8px] text-[13px] text-[#7A9E7E]">{t("reported")}</span>;
+  if (step === "done") return <span className="px-2 text-[13px] text-[#7A9E7E]">{t("reported")}</span>;
 
   if (step === "signin") {
     return (
       <a
         href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`}
-        className="px-[8px] text-[13px] text-[#E88D67] underline underline-offset-4"
+        className="px-2 text-[13px] text-[#E88D67] underline underline-offset-4"
       >
         {t("signInButton")}
       </a>
@@ -37,19 +37,19 @@ export function ReportMenu({
 
   if (step === "choose") {
     return (
-      <div className={inline ? "flex flex-wrap items-center gap-[6px]" : "flex flex-col gap-[2px] p-[2px]"}>
-        <span className="px-[8px] text-[12px] text-[#6B645C]">{t("reportWhy")}</span>
+      <div className={inline ? "flex flex-wrap items-center gap-1.5" : "flex flex-col gap-0.5 p-0.5"}>
+        <span className="px-2 text-[12px] text-[#6B645C]">{t("reportWhy")}</span>
         {REASONS.map((r) => (
           <button
             key={r}
             type="button"
             onClick={() => send(r)}
-            className="rounded-[8px] px-[8px] py-[6px] text-start text-[13px] text-[#2B303A] hover:bg-[#F5ECE6]"
+            className="rounded-lg px-2 py-1.5 text-start text-[13px] text-[#2B303A] hover:bg-[#F5ECE6]"
           >
             {t(`reasons.${r}`)}
           </button>
         ))}
-        <button type="button" onClick={() => setStep("idle")} className="px-[8px] py-[4px] text-start text-[12px] text-[#6B645C]">
+        <button type="button" onClick={() => setStep("idle")} className="px-2 py-1 text-start text-[12px] text-[#6B645C]">
           {t("cancel")}
         </button>
       </div>
@@ -62,8 +62,8 @@ export function ReportMenu({
       onClick={() => setStep(signedIn ? "choose" : "signin")}
       className={
         inline
-          ? "flex items-center gap-[5px] rounded-full px-[8px] py-[3px] text-[13px] transition-colors hover:bg-[#F5ECE6] hover:text-[#D96B6B]"
-          : "w-full rounded-[8px] px-[10px] py-[8px] text-start text-[14px] text-[#2B303A] hover:bg-[#F5ECE6]"
+          ? "flex items-center gap-1.25 rounded-full px-2 py-0.75 text-[13px] transition-colors hover:bg-[#F5ECE6] hover:text-[#D96B6B]"
+          : "w-full rounded-lg px-2.5 py-2 text-start text-[14px] text-[#2B303A] hover:bg-[#F5ECE6]"
       }
     >
       {inline && <Flag size={14} aria-hidden="true" />}

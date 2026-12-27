@@ -48,14 +48,14 @@ export function NicknameEditor({
 
   if (!editing) {
     return (
-      <div className="flex min-w-0 flex-1 items-center gap-[8px]">
+      <div className="flex min-w-0 flex-1 items-center gap-2">
         <h1 className="truncate text-[28px] leading-[1.3] text-[#2B303A]">{shown}</h1>
         <button
           type="button"
           onClick={() => setEditing(true)}
           aria-label={t("nameEdit")}
           title={t("nameEdit")}
-          className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full text-[#6B645C] transition-colors hover:bg-white hover:text-[#E88D67]"
+          className="flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-full text-[#6B645C] transition-colors hover:bg-white hover:text-[#E88D67]"
         >
           <Pencil size={16} aria-hidden="true" />
         </button>
@@ -65,7 +65,7 @@ export function NicknameEditor({
 
   return (
     <div className="min-w-0 flex-1">
-      <div className="flex items-center gap-[8px]">
+      <div className="flex items-center gap-2">
         <input
           autoFocus
           dir="auto"
@@ -78,14 +78,14 @@ export function NicknameEditor({
           }}
           placeholder={placeholder}
           aria-label={t("nameLabel")}
-          className="min-w-0 flex-1 rounded-full border-[1px] border-[#E88D67] bg-white px-[16px] py-[8px] text-[20px] text-[#2B303A] outline-none"
+          className="min-w-0 flex-1 rounded-full border border-[#E88D67] bg-white px-4 py-2 text-[20px] text-[#2B303A] outline-none"
         />
         <button
           type="button"
           onClick={save}
           disabled={!valid || pending}
           aria-label={t("nameSave")}
-          className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#E88D67] text-white disabled:opacity-50"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E88D67] text-white disabled:opacity-50"
         >
           <Check size={18} aria-hidden="true" />
         </button>
@@ -93,13 +93,13 @@ export function NicknameEditor({
           type="button"
           onClick={cancel}
           aria-label={t("nameCancel")}
-          className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-white text-[#6B645C]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#6B645C]"
         >
           <X size={18} aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-[6px] text-[12px] leading-[1.7] text-[#6B645C]">{t("nameHelp")}</p>
-      {error && <p className="mt-[4px] text-[13px] text-[#D96B6B]">{t("nameError")}</p>}
+      <p className="mt-1.5 text-[12px] leading-[1.7] text-[#6B645C]">{t("nameHelp")}</p>
+      {error && <p className="mt-1 text-[13px] text-[#D96B6B]">{t("nameError")}</p>}
     </div>
   );
 }

@@ -296,7 +296,7 @@ export function SleepPlanner({
                 {!isLast && (
                   <span
                     aria-hidden="true"
-                    className="absolute start-5.25 top-11 bottom-0 w-0.5 rounded-full bg-[#F5ECE6]"
+                    className="absolute inset-s-5.25 top-11 bottom-0 w-0.5 rounded-full bg-[#F5ECE6]"
                   />
                 )}
                 <span
@@ -365,12 +365,12 @@ export function SleepPlanner({
           })}
         </ol>
 
-        <div className="flex flex-wrap gap-[10px]">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             disabled={napCount >= MAX_NAPS}
             onClick={() => changeNaps(napCount + 1)}
-            className="flex items-center gap-[8px] rounded-full border-[1px] border-[#8FA6D6] px-[18px] py-[10px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6] disabled:opacity-40"
+            className="flex items-center gap-2 rounded-full border border-[#8FA6D6] px-4.5 py-2.5 text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6] disabled:opacity-40"
           >
             <Plus size={16} aria-hidden="true" />
             {t("addNap")}
@@ -378,7 +378,7 @@ export function SleepPlanner({
           <button
             type="button"
             onClick={resetSchedule}
-            className="flex items-center gap-[8px] rounded-full border-[1px] border-[#E88D67] px-[18px] py-[10px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
+            className="flex items-center gap-2 rounded-full border border-[#E88D67] px-4.5 py-2.5 text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
           >
             <RotateCcw size={16} aria-hidden="true" />
             {t("reset")}
@@ -403,26 +403,26 @@ export function SleepPlanner({
           </label>
         </div>
 
-                <div className="rounded-[16px] bg-[#F5ECE6] p-[18px]">
+        <div className="rounded-2xl bg-[#F5ECE6] p-4.5">
           <p className="text-[14px] text-[#6B645C]">{t("napsCount")}</p>
-          <div className="mt-[8px] flex items-center justify-between gap-[12px]">
-            <div className="flex items-center gap-[10px]">
+          <div className="mt-2 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 aria-label={t("removeNap")}
                 disabled={napCount <= 0}
                 onClick={() => changeNaps(napCount - 1)}
-                className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
               >
                 <Minus size={18} aria-hidden="true" />
               </button>
-              <span className="min-w-[32px] text-center text-[24px] text-[#2B303A]" aria-live="polite">{napCount}</span>
+              <span className="min-w-8 text-center text-[24px] text-[#2B303A]" aria-live="polite">{napCount}</span>
               <button
                 type="button"
                 aria-label={t("addNap")}
                 disabled={napCount >= MAX_NAPS}
                 onClick={() => changeNaps(napCount + 1)}
-                className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
               >
                 <Plus size={18} aria-hidden="true" />
               </button>
@@ -431,7 +431,7 @@ export function SleepPlanner({
               <span className="text-[12px] text-[#6B645C]">{t("napsSuggested", { count: suggestedNaps })}</span>
             )}
           </div>
-          <p className="mt-[8px] text-[12px] leading-[1.7] text-[#6B645C]">{t("napsHint")}</p>
+          <p className="mt-2 text-[12px] leading-[1.7] text-[#6B645C]">{t("napsHint")}</p>
         </div>
 
         <div className="rounded-2xl bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
@@ -483,7 +483,7 @@ export function SleepPlanner({
               <motion.span
                 layout
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                className={`absolute top-0.75 h-5.5 w-5.5 rounded-full bg-white shadow ${remindersEnabled ? "end-0.75" : "start-0.75"}`}
+                className={`absolute top-0.75 h-5.5 w-5.5 rounded-full bg-white shadow ${remindersEnabled ? "inset-e-0.75" : "inset-s-0.75"}`}
               />
             </button>
           </div>

@@ -31,7 +31,7 @@ export async function ArticleList({
                             href={`${basePath ?? `/stages/${stage}`}/${a.slug}`}
                             className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.06)] transition-transform hover:-translate-y-0.75 sm:flex-row"
                         >
-                            <div className="relative aspect-[16/10] w-full shrink-0 bg-[#F5ECE6] sm:aspect-auto sm:min-h-45 sm:w-75">
+                            <div className="relative aspect-16/10 w-full shrink-0 bg-[#F5ECE6] sm:aspect-auto sm:min-h-45 sm:w-75">
                                 <SmartImage
                                     priority={i < 2}
                                     sizes="(min-width: 640px) 300px, 100vw"
@@ -41,7 +41,7 @@ export async function ArticleList({
                                 />
                             </div>
                             <div className="flex flex-1 flex-col justify-center gap-2 p-5">
-                                <h3 className="text-[22px] leading-[1.5] text-[#2B303A] transition-colors group-hover:text-[#E88D67]">
+                                <h3 className="text-[22px] leading-normal text-[#2B303A] transition-colors group-hover:text-[#E88D67]">
                                     {a.title}
                                 </h3>
                                 {a.summary && (

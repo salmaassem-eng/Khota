@@ -106,7 +106,7 @@ export function AvatarEditor({
         className="relative block rounded-full"
       >
         <Avatar name={name} seed={seed} size={size} src={shown} />
-        <span className="absolute -bottom-[2px] -end-[2px] flex h-[26px] w-[26px] items-center justify-center rounded-full bg-[#E88D67] text-white ring-[3px] ring-[#F5ECE6]">
+        <span className="absolute -bottom-0.5 -inset-e-0.5 flex h-6.5 w-6.5 items-center justify-center rounded-full bg-[#E88D67] text-white ring-[3px] ring-[#F5ECE6]">
           <Camera size={13} aria-hidden="true" />
         </span>
       </button>
@@ -126,19 +126,19 @@ export function AvatarEditor({
         <div
           role="dialog"
           aria-label={t("avatarChange")}
-          className="absolute start-0 top-[calc(100%+12px)] z-20 w-[280px] max-w-[calc(100vw-40px)] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[8px] shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
+          className="absolute inset-s-0 top-[calc(100%+12px)] z-20 w-70 max-w-[calc(100vw-40px)] rounded-2xl border border-[#F5ECE6] bg-white p-2 shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
         >
           {draft ? (
-            <div className="p-[10px] text-center">
+            <div className="p-2.5 text-center">
               <div className="flex justify-center">
                 <Avatar name={name} seed={seed} size={96} src={draft} />
               </div>
-              <div className="mt-[12px] flex justify-center gap-[8px]">
+              <div className="mt-3 flex justify-center gap-2">
                 <button
                   type="button"
                   disabled={busy}
                   onClick={saveDraft}
-                  className="rounded-full bg-[#E88D67] px-[18px] py-[8px] text-[14px] text-white disabled:opacity-50"
+                  className="rounded-full bg-[#E88D67] px-4.5 py-2 text-[14px] text-white disabled:opacity-50"
                 >
                   {busy ? t("avatarSaving") : t("avatarSave")}
                 </button>
@@ -146,7 +146,7 @@ export function AvatarEditor({
                   type="button"
                   disabled={busy}
                   onClick={() => setDraft(null)}
-                  className="rounded-full border-[1px] border-[#F5ECE6] px-[16px] py-[8px] text-[14px] text-[#6B645C]"
+                  className="rounded-full border border-[#F5ECE6] px-4 py-2 text-[14px] text-[#6B645C]"
                 >
                   {t("avatarCancel")}
                 </button>
@@ -180,7 +180,7 @@ export function AvatarEditor({
               )}
 
               <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className={row(false)}>
-                <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#F5ECE6] text-[#E88D67]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5ECE6] text-[#E88D67]">
                   <Upload size={16} aria-hidden="true" />
                 </span>
                 <span className="flex-1">{t("avatarUpload")}</span>
@@ -188,8 +188,8 @@ export function AvatarEditor({
             </>
           )}
 
-          {msg && <p className="px-[10px] pt-[6px] text-[13px] text-[#D96B6B]">{msg}</p>}
-          <p className="px-[10px] pb-[4px] pt-[8px] text-[11px] leading-[1.7] text-[#6B645C]">{t("avatarHelp")}</p>
+          {msg && <p className="px-2.5 pt-1.5 text-[13px] text-[#D96B6B]">{msg}</p>}
+          <p className="px-2.5 pb-1 pt-2 text-[11px] leading-[1.7] text-[#6B645C]">{t("avatarHelp")}</p>
         </div>
       )}
     </div>

@@ -176,7 +176,8 @@
     "writeComment": "Write a comment",
     "hideComments": "Hide comments",
     "loading": "Loading...",
-    "back": "Community"
+    "back": "Community",
+    "rulesLink": "Community rules"
   },
   "Profile": {
     "avatarHelp": "Your photo is shown to everyone next to your name on posts and comments. Anything posted anonymously never shows a photo.",
@@ -314,7 +315,8 @@
     "contact": "Get in touch",
     "rights": "All rights reserved.",
     "disclaimer": "Content is for general information only and does not replace medical advice.",
-    "madeWith": "Made with Salma Assem"
+    "madeWith": "Made with Salma Assem",
+    "rules": "Community rules"
   },
   "Guides": {
     "eyebrow": "Guides",
@@ -505,5 +507,25 @@
     "doctorNote": "If your baby has a fever, severe diarrhea, or refuses to eat, don't assume it's only teething. Talk to your pediatrician.",
     "articlesTitle": "Articles",
     "back": "Guides"
-  }
+  },
+  "Rules": {
+  "eyebrow": "Community rules",
+  "title": "A safe community for every mom",
+  "intro": "This is a place where we support each other. The rules are few and simple, to keep it safe and kind for everyone.",
+  "r1Title": "Be kind and respectful",
+  "r1Text": "No abuse, bullying, or judging how any mom raises her child. Every mom is doing her best.",
+  "r2Title": "No medication doses",
+  "r2Text": "We block posting the dose of any medicine (amount or how often), because a dose is set for the child by weight and age by their doctor. Ask your pediatrician or pharmacist.",
+  "r3Title": "Experiences aren't a substitute for a doctor",
+  "r3Text": "What you write is your own experience, and nobody here diagnoses. In an emergency, call emergency services or go to the nearest ER.",
+  "r4Title": "Protect your privacy",
+  "r4Text": "Don't share your phone number, address, or bank details. If a question is sensitive, choose \"Anonymous\".",
+  "r5Title": "No ads or links",
+  "r5Text": "No selling, ads, or links, and anything like that is removed.",
+  "r6Title": "Report anything that's wrong",
+  "r6Text": "Use the three-dot menu on a post, or the \"Report\" button under a comment. We review reports, and may delete content or suspend an account if the rules are broken.",
+  "anonTitle": "About \"Anonymous\"",
+  "anonText": "Other moms won't know you wrote the post. But the site moderator can see who the author is if there's a report, to protect the community.",
+  "back": "Community"
+}
 }

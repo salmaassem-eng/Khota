@@ -32,7 +32,7 @@ export function GuideTiles({
             transition={{ type: "spring", stiffness: 300, damping: 20 }}
             className="flex h-full flex-col overflow-hidden rounded-[20px] bg-white shadow-[0_12px_32px_rgba(43,48,58,0.10)]"
           >
-            <div className="relative aspect-[4/3] shrink-0" style={{ backgroundColor: `${tl.color}26` }}>
+            <div className="relative aspect-4/3 shrink-0" style={{ backgroundColor: `${tl.color}26` }}>
               <SmartImage
                 src={`/images/guides/${tl.key}.jpg`}
                 alt={tl.title}
@@ -43,7 +43,7 @@ export function GuideTiles({
                     <motion.span
                       animate={reduce ? undefined : { y: [0, -8, 0], rotate: [-4, 4, -4] }}
                       transition={{ duration: 3 + i * 0.4, repeat: Infinity, ease: "easeInOut" }}
-                      className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(43,48,58,0.12)]"
+                      className="flex h-22 w-22 items-center justify-center rounded-full bg-white shadow-[0_8px_24px_rgba(43,48,58,0.12)]"
                       style={{ color: tl.color }}
                     >
                       <Icon size={42} aria-hidden="true" />
@@ -52,21 +52,21 @@ export function GuideTiles({
                 }
               />
               {!tl.live && (
-                <span className="absolute end-[12px] top-[12px] rounded-full bg-[#2B303A] px-[12px] py-[4px] text-[12px] text-white">
+                <span className="absolute inset-e-3 top-3 rounded-full bg-[#2B303A] px-3 py-1 text-[12px] text-white">
                   {soon}
                 </span>
               )}
             </div>
 
             {/* النص بياخد باقي ارتفاع الكارت، فكل الكروت في الصف بنفس الطول */}
-            <div className="flex flex-1 items-center justify-between gap-[8px] p-[16px]">
+            <div className="flex flex-1 items-center justify-between gap-2 p-4">
               <div className="min-w-0">
                 <h3 className="text-[20px] text-[#2B303A]">{tl.title}</h3>
                 <p className="line-clamp-2 text-[13px] leading-[1.6] text-[#6B645C]">{tl.line}</p>
               </div>
               {tl.live && (
                 <span
-                  className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white"
                   style={{ backgroundColor: tl.color }}
                 >
                   <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />

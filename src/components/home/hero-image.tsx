@@ -13,7 +13,7 @@ export function HeroImage({ alt }: { alt: string }) {
     <div className="absolute inset-0 overflow-hidden bg-[#2B303A]">
       <motion.div
         style={reduce ? undefined : { y }}
-        className="absolute inset-x-0 -top-[100px] bottom-0 animate-[heroFade_0.6s_ease-out_both]"
+        className="absolute inset-x-0 -top-25 bottom-0 animate-[heroFade_0.6s_ease-out_both]"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
