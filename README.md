@@ -36,6 +36,8 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - **Design:** card radius 16px, inner images 12px, large sections 20–24px; chips and buttons stay pill-shaped.
 - [x] Phase 9: Weaning guide (`/guides/weaning`): Markdown articles in `content/articles/weaning/`.
 - **Community** is fully real now (no static posts); home page questions are an editorial FAQ and link to `/community`.
+- [x] Community rules page (`/community/rules`); medication filter is context-aware (`src/lib/safety.ts`), it can't catch everything: reports + admin page are the safety net.
+- **Guides:** `src/data/guides.ts` controls what shows (`home` = on the home page, `live: false` = "soon").
 - [~] Phase 10: Moms community UI done (static posts, local-only interactions); DB wiring pending
 - [ ] Phase 11: Deployment
 

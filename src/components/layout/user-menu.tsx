@@ -81,7 +81,7 @@ export function UserMenu({ name, seed, avatar, profileLabel, signOutLabel, signO
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute end-0 top-[calc(100%+10px)] z-50 w-52.5 origin-top rounded-2xl border border-[#F5ECE6] bg-white p-1.5 shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
+            className="absolute inset-e-0 top-[calc(100%+10px)] z-50 w-52.5 origin-top rounded-2xl border border-[#F5ECE6] bg-white p-1.5 shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
           >
             {name && (
               <p className="truncate px-3 pb-1.5 pt-2 text-[13px] text-[#6B645C]">{name}</p>

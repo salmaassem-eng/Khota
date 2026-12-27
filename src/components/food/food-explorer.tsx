@@ -129,7 +129,7 @@ export function FoodExplorer({
         <label className="relative block md:w-65">
           <Search
             size={16}
-            className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B645C]"
+            className="pointer-events-none absolute inset-s-3.5 top-1/2 -translate-y-1/2 text-[#6B645C]"
             aria-hidden="true"
           />
           <input
@@ -187,7 +187,7 @@ export function FoodExplorer({
                           }
                         />
                         <span
-                          className="absolute start-2.5 top-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-white"
+                          className="absolute inset-s-2.5 top-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-white"
                           style={{ backgroundColor: color }}
                         >
                           <StatusIcon size={12} aria-hidden="true" />
@@ -196,7 +196,7 @@ export function FoodExplorer({
                         {f.choking && (
                           <span
                             title={t("choking")}
-                            className="absolute end-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#D96B6B]"
+                            className="absolute inset-e-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#D96B6B]"
                           >
                             <ShieldAlert size={15} aria-label={t("choking")} />
                           </span>

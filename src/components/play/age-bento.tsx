@@ -53,7 +53,7 @@ export function AgeBento({
                 className="group relative block h-full min-h-60 overflow-hidden rounded-[20px] md:min-h-0"
                 style={{ backgroundColor: `${c.color}33` }}
               >
-                <div className="absolute inset-0 transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]">
+                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
                   <SmartImage
                     priority={i < 2}
                     sizes="(min-width: 768px) 50vw, 100vw"

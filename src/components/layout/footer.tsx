@@ -22,6 +22,7 @@ export async function Footer() {
     { href: "/guides/food", label: t("foodGuide") },
     { href: "/guides/play", label: t("playHub") },
     { href: "/community", label: t("community") },
+        { href: "/community/rules", label: t("rules") },
   ];
   const socials = site.social.filter((s) => s.url);
 

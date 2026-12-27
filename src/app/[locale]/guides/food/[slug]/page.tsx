@@ -146,7 +146,7 @@ async function FoodDetailContent({ params }: FoodDetailPageProps) {
                       alt=""
                       fallback={<IconBubble color="#E88D67"><Glyph size={30} aria-hidden="true" /></IconBubble>}
                     />
-                    <span className="absolute start-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#E88D67] text-[16px] text-white">
+                    <span className="absolute inset-s-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#E88D67] text-[16px] text-white">
                       {i + 1}
                     </span>
                   </div>

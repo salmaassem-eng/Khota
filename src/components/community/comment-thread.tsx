@@ -83,14 +83,14 @@ function ReplyBox({
         onChange={(e) => setText(e.target.value)}
         rows={2}
         placeholder={t("replyPlaceholder")}
-        className="w-full resize-none rounded-[12px] border-[1px] border-[#F5ECE6] bg-white px-[12px] py-[9px] text-[14px] leading-[1.8] outline-none focus:border-[#E88D67]"
+        className="w-full resize-none rounded-xl border border-[#F5ECE6] bg-white px-3 py-2.25 text-[14px] leading-[1.8] outline-none focus:border-[#E88D67]"
       />
-      <div className="mt-[6px] flex items-center gap-[10px]">
+      <div className="mt-1.5 flex items-center gap-2.5">
         <button
           type="button"
           disabled={!text.trim() || pending}
           onClick={send}
-          className="rounded-full bg-[#E88D67] px-[18px] py-[6px] text-[13px] text-white disabled:opacity-50"
+          className="rounded-full bg-[#E88D67] px-4.5 py-1.5 text-[13px] text-white disabled:opacity-50"
         >
           {pending ? t("sending") : t("send")}
         </button>
@@ -150,7 +150,7 @@ function CommentRow({
   }
 
   return (
-    <div className="flex gap-[10px]">
+    <div className="flex gap-2.5">
       <Avatar
         name={c.author.name}
         seed={c.author.seed}
@@ -159,7 +159,7 @@ function CommentRow({
         src={c.author.avatar}
       />
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-[8px]">
+        <div className="flex flex-wrap items-center gap-2">
           {c.author.href ? (
             <Link
               href={c.author.href}
@@ -176,11 +176,11 @@ function CommentRow({
         </div>
         <p
           dir="auto"
-          className="mt-[2px] whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90"
+          className="mt-0.5 whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90"
         >
           {c.body}
         </p>
-        <div className="mt-[2px] flex flex-wrap items-center gap-[4px] text-[13px] text-[#6B645C]">
+        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-[13px] text-[#6B645C]">
           <button
             type="button"
             onClick={toggle}
@@ -237,7 +237,7 @@ export function CommentThread({
   const tree = buildTree(comments);
 
   return (
-    <ul className="space-y-[18px]">
+    <ul className="space-y-4.5">
       {tree.map((n) => (
         <li key={n.id}>
           <CommentRow
@@ -247,7 +247,7 @@ export function CommentThread({
             onReply={() => setTarget({ parentId: n.id, mention: "" })}
           />
           {(n.replies.length > 0 || target?.parentId === n.id) && (
-            <div className="ms-[44px] mt-[12px] space-y-[14px] border-s-[2px] border-[#F5ECE6] ps-[14px]">
+            <div className="ms-11 mt-3 space-y-3.5 border-s-2 border-[#F5ECE6] ps-3.5">
               {n.replies.map((r) => (
                 <CommentRow
                   key={r.id}

@@ -155,7 +155,7 @@ async function ActivityContent({ params }: ActivityPageProps) {
                       alt=""
                       fallback={<IconBubble color={color}><Icon size={30} aria-hidden="true" /></IconBubble>}
                     />
-                    <span className="absolute start-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full text-[16px] text-white" style={{ backgroundColor: color }}>
+                    <span className="absolute inset-s-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full text-[16px] text-white" style={{ backgroundColor: color }}>
                       {i + 1}
                     </span>
                   </div>
