@@ -47,8 +47,8 @@ function QuickComment({
   }
 
   return (
-    <div className="mt-[12px]">
-      <div className="flex items-center gap-[8px]">
+    <div className="mt-3">
+      <div className="flex items-center gap-2">
         <input
           ref={inputRef}
           dir="auto"
@@ -59,18 +59,18 @@ function QuickComment({
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send()}
           placeholder={t("quickComment")}
-          className="min-w-0 flex-1 rounded-full border-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[14px] py-[9px] text-[14px] outline-none focus:border-[#E88D67]"
+          className="min-w-0 flex-1 rounded-full border border-[#F5ECE6] bg-[#FDF8F5] px-3.5 py-2.25 text-[14px] outline-none focus:border-[#E88D67]"
         />
         <button
           type="button"
           disabled={!text.trim() || pending}
           onClick={send}
-          className="shrink-0 rounded-full bg-[#E88D67] px-[18px] py-[9px] text-[14px] text-white disabled:opacity-50"
+          className="shrink-0 rounded-full bg-[#E88D67] px-4.5 py-2.25 text-[14px] text-white disabled:opacity-50"
         >
           {pending ? t("sending") : t("send")}
         </button>
       </div>
-      {error && <p className="mt-[6px] text-[13px] text-[#D96B6B]">{error}</p>}
+      {error && <p className="mt-1.5 text-[13px] text-[#D96B6B]">{error}</p>}
     </div>
   );
 }
@@ -172,20 +172,20 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
   const hasMore = commentCount > list.length;
 
   return (
-    <article id={`post-${post.id}`} className="scroll-mt-[96px] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
-      <header className="flex items-start justify-between gap-[8px]">
-        <div className="flex items-center gap-[12px]">
+    <article id={`post-${post.id}`} className="scroll-mt-24 rounded-2xl border border-[#F5ECE6] bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
+      <header className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-3">
           <Avatar name={post.author.name} seed={post.author.seed} anonymous={post.author.anonymous} src={post.author.avatar} />
           <div>
             {post.author.href ? (
               <Link href={post.author.href} className="hover:text-[#E88D67]">{nameEl}</Link>
             ) : nameEl}
-            <p className="flex flex-wrap items-center gap-[6px] text-[12px] text-[#6B645C]">
+            <p className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#6B645C]">
               <TimeAgo iso={post.createdAt} />
               {post.room && (
-                <span className="rounded-full bg-[#F5ECE6] px-[8px] py-[1px]">{locale === "ar" ? post.room.ar : post.room.en}</span>
+                <span className="rounded-full bg-[#F5ECE6] px-2 py-px">{locale === "ar" ? post.room.ar : post.room.en}</span>
               )}
-              {post.kind === "poll" && <span className="rounded-full bg-[#8FA6D6]/20 px-[8px] py-[1px]">{t("kindPoll")}</span>}
+              {post.kind === "poll" && <span className="rounded-full bg-[#8FA6D6]/20 px-2 py-px">{t("kindPoll")}</span>}
             </p>
           </div>
         </div>
@@ -196,20 +196,20 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
             onClick={() => { setMenu((m) => !m); setConfirm(false); }}
             aria-label={t("more")}
             aria-expanded={menu}
-            className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[#6B645C] hover:bg-[#F5ECE6]"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-[#6B645C] hover:bg-[#F5ECE6]"
           >
             <MoreHorizontal size={18} aria-hidden="true" />
           </button>
           {menu && (
-            <div className="absolute end-0 top-[36px] z-10 min-w-[190px] rounded-[12px] border-[1px] border-[#F5ECE6] bg-white p-[6px] shadow-[0_12px_32px_rgba(43,48,58,0.12)]">
+            <div className="absolute inset-e-0 top-9 z-10 min-w-47.5 rounded-xl border border-[#F5ECE6] bg-white p-1.5 shadow-[0_12px_32px_rgba(43,48,58,0.12)]">
               {post.mine ? (
                 confirm ? (
-                  <div className="flex items-center gap-[6px] p-[6px] text-[13px]">
-                    <button type="button" onClick={remove} className="rounded-full bg-[#D96B6B] px-[12px] py-[5px] text-white">{t("confirmDelete")}</button>
+                  <div className="flex items-center gap-1.5 p-1.5 text-[13px]">
+                    <button type="button" onClick={remove} className="rounded-full bg-[#D96B6B] px-3 py-1.25 text-white">{t("confirmDelete")}</button>
                     <button type="button" onClick={() => setConfirm(false)} className="text-[#6B645C]">{t("cancel")}</button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setConfirm(true)} className="w-full rounded-[8px] px-[10px] py-[8px] text-start text-[14px] text-[#D96B6B] hover:bg-[#F5ECE6]">
+                  <button type="button" onClick={() => setConfirm(true)} className="w-full rounded-lg px-2.5 py-2 text-start text-[14px] text-[#D96B6B] hover:bg-[#F5ECE6]">
                     {t("delete")}
                   </button>
                 )
@@ -221,10 +221,10 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
         </div>
       </header>
 
-      <p dir="auto" className="mt-[14px] whitespace-pre-line text-[16px] leading-[1.9] text-[#2B303A]">{post.body}</p>
+      <p dir="auto" className="mt-3.5 whitespace-pre-line text-[16px] leading-[1.9] text-[#2B303A]">{post.body}</p>
 
       {poll && (
-        <div className="mt-[14px] space-y-[8px]">
+        <div className="mt-3.5 space-y-2">
           {poll.options.map((o) => {
             const mineVote = state.vote === o.id;
             const votes = o.votes + (optimisticNew && mineVote ? 1 : 0);
@@ -236,12 +236,12 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
                 type="button"
                 disabled={voted}
                 onClick={() => vote(o.id)}
-                className="relative flex w-full items-center gap-[10px] overflow-hidden rounded-[12px] border-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[14px] py-[11px] text-start disabled:cursor-default"
+                className="relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border border-[#F5ECE6] bg-[#FDF8F5] px-3.5 py-2.75 text-start disabled:cursor-default"
               >
                 {voted && (
-                  <span aria-hidden="true" className="absolute inset-y-0 start-0 bg-[#E88D67]/25 transition-[width] duration-[600ms]" style={{ width: `${pct}%` }} />
+                  <span aria-hidden="true" className="absolute inset-y-0 inset-s-0 bg-[#E88D67]/25 transition-[width] duration-600" style={{ width: `${pct}%` }} />
                 )}
-                <span className={`relative flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[2px] ${mineVote ? "border-[#E88D67] bg-[#E88D67] text-white" : "border-[#6B645C]/40"}`}>
+                <span className={`relative flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 ${mineVote ? "border-[#E88D67] bg-[#E88D67] text-white" : "border-[#6B645C]/40"}`}>
                   {mineVote && <Check size={11} aria-hidden="true" />}
                 </span>
                 <span dir="auto" className="relative flex-1 text-[15px] text-[#2B303A]">{o.label}</span>
@@ -255,15 +255,15 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
         </div>
       )}
 
-      <div className="mt-[14px] flex items-center justify-between border-t-[1px] border-[#F5ECE6] pt-[10px] text-[#6B645C]">
-        <div className="flex items-center gap-[18px]">
+      <div className="mt-3.5 flex items-center justify-between border-t border-[#F5ECE6] pt-2.5 text-[#6B645C]">
+        <div className="flex items-center gap-4.5">
           <button type="button" onClick={like} aria-pressed={state.liked} aria-label={t("like")} className={`${iconBtn} ${state.liked ? "text-[#E88D67]" : ""}`}>
             <Heart size={18} fill={state.liked ? "currentColor" : "none"} aria-hidden="true" />
             {state.likes > 0 && <span>{state.likes}</span>}
           </button>
 
           {detail ? (
-            <span className="flex items-center gap-[6px] text-[14px]">
+            <span className="flex items-center gap-1.5 text-[14px]">
               <MessageCircle size={18} aria-hidden="true" />
               {commentCount > 0 && <span>{commentCount}</span>}
             </span>
@@ -285,7 +285,7 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
       </div>
 
       {hint && (
-        <p className="mt-[10px] rounded-[12px] bg-[#F5ECE6] px-[12px] py-[8px] text-[13px] text-[#2B303A]">
+        <p className="mt-2.5 rounded-xl bg-[#F5ECE6] px-3 py-2 text-[13px] text-[#2B303A]">
           {t("signInToAct")}{" "}
           <a href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`} className="text-[#E88D67] underline underline-offset-4">
             {t("signInButton")}
@@ -294,7 +294,7 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
       )}
 
       {showCommentsBox && (
-        <div className="mt-[12px] rounded-[12px] bg-[#FDF8F5] p-[12px]">
+        <div className="mt-3 rounded-xl bg-[#FDF8F5] p-3">
           {showAll && loadingAll && !full ? (
             <p className="text-[13px] text-[#6B645C]">{t("loading")}</p>
           ) : (
@@ -305,7 +305,7 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
               type="button"
               onClick={toggleAll}
               aria-expanded={showAll}
-              className="mt-[10px] text-[13px] text-[#E88D67] underline-offset-4 hover:underline"
+              className="mt-2.5 text-[13px] text-[#E88D67] underline-offset-4 hover:underline"
             >
               {showAll ? t("hideComments") : t("viewAll", { count: commentCount })}
             </button>

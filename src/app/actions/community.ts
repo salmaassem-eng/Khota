@@ -55,7 +55,7 @@ export async function createPost(input: {
     options = [...new Set((input.options ?? []).map(norm).filter(Boolean))];
     if (options.length < 2 || options.length > LIMITS.options) return fail("invalid");
     if (options.some((o) => o.length > LIMITS.option || LINK_RE.test(o))) return fail("invalid");
-    if (options.some(violatesMedicalRule)) return fail("medical");
+    if (options.some((o) => violatesMedicalRule(o))) return fail("medical");
   }
 
   // الفحوصات التلاتة مع بعض بدل ورا بعض
@@ -98,14 +98,18 @@ export async function addComment(input: {
   if (!isUUID(input.postId) || !body || body.length > LIMITS.comment) return fail("invalid");
   if (input.parentId && !isUUID(input.parentId)) return fail("invalid");
   if (LINK_RE.test(body)) return fail("links");
-  if (violatesMedicalRule(body)) return fail("medical");
+  if (violatesMedicalRule(body)) return fail("medical"); // فحص سريع قبل أي استعلام
 
   const [isSuspended, [recent], [post], parentRows] = await Promise.all([
     suspended(uid),
     db.select({ n: count() }).from(comments).where(and(eq(comments.authorId, uid), gt(comments.createdAt, hourAgo()))),
-    db.select({ id: posts.id }).from(posts).where(eq(posts.id, input.postId)).limit(1),
+    db.select({ id: posts.id, body: posts.body }).from(posts).where(eq(posts.id, input.postId)).limit(1),
     input.parentId
-      ? db.select({ postId: comments.postId, parentId: comments.parentId }).from(comments).where(eq(comments.id, input.parentId)).limit(1)
+      ? db
+          .select({ postId: comments.postId, parentId: comments.parentId, body: comments.body })
+          .from(comments)
+          .where(eq(comments.id, input.parentId))
+          .limit(1)
       : Promise.resolve(null),
   ]);
   if (isSuspended) return fail("suspended");
@@ -113,11 +117,14 @@ export async function addComment(input: {
   if (!post) return fail("invalid");
 
   let parentId: string | null = null;
+  const parent = parentRows?.[0];
   if (input.parentId) {
-    const parent = parentRows?.[0];
     if (!parent || parent.postId !== input.postId) return fail("invalid");
     parentId = parent.parentId ?? input.parentId; // الردود بمستوى واحد
   }
+
+  // الفحص الكامل بالسياق: نص البوست + التعليق اللي بترد عليه
+  if (violatesMedicalRule(body, `${post.body} ${parent?.body ?? ""}`)) return fail("medical");
 
   const [row] = await db
     .insert(comments)
