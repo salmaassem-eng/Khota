@@ -5,6 +5,7 @@ import { EyeOff, Plus, X } from "lucide-react";
 import { createPost } from "../../app/actions/community";
 import { ERROR_KEYS, LIMITS } from "../../lib/community-types";
 import { Avatar } from "./avatar";
+import { Link } from "../../i18n/navigation";
 
 export function Composer({
   name,
@@ -151,7 +152,13 @@ export function Composer({
       {error && <p className="mt-2.5 text-[13px] text-[#D96B6B]">{error}</p>}
       <p className="mt-2.5 text-[12px] leading-[1.7] text-[#6B645C]">
         {anon ? t("publishAnon") : t("publishAs", { name: name || t("mom") })}{" "}
-        {t("composerNote")}
+        {t("composerNote")}{" "}
+        <Link
+          href="/community/rules"
+          className="text-[#E88D67] underline underline-offset-4"
+        >
+          {t("rulesLink")}
+        </Link>
       </p>
     </div>
   );
